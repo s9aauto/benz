@@ -1,4 +1,4 @@
-/* S9 벤츠 정비제원 페이지 — sl (jsDelivr 로더용 · BMW 4series 틀에서 생성 20261228a · s9aauto/bmw tools/build_brand.py)
+/* S9 벤츠 정비제원 페이지 — sl (jsDelivr 로더용 · BMW 4series 틀에서 생성 20261229a · s9aauto/bmw tools/build_brand.py)
    아임웹 코드 위젯: <section id="s9-mb-sl-page" data-token="(회원 토큰)"></section> + 같은 이름의 .css 링크 + 이 파일
    회원 토큰은 이 파일에 없음 — 루트 요소의 data-token(또는 window.S9_MEMBER_TOKEN)에서 읽는다
    이 파일은 생성물 — 고칠 때는 s9aauto/bmw 의 pages/4series.js(공통) · tools/brands/mb.py(브랜드 규칙) · tools/brands/mb_models.json(차종 값)을 고친 뒤 다시 생성 */
@@ -208,7 +208,7 @@
             else if(rpc && /^(정기점검|소모품교환|오일교환|브레이크)$/.test((l.job_category||'').trim())) l.job_category=rpc;
             if(l.job_category==='자동변속기'){ var m=(l.job_name||'').match(/^자동변속기\s*오일\s*교환\s*(?:\((.+?)\))?\s*$/); if(m) l.job_name=(m[1]?m[1]:'자동변속기 오일')+' 교환/점검'; }
           });
-          (v.fluids||[]).forEach(function(f){ var s=(f.system||'').trim(); if(FMAP[s]){ f._system_raw=s; f.system=FMAP[s]; } });
+          (v.fluids||[]).forEach(function(f){ var s=(f.system||'').trim(); if(s==='배터리 용량' && (/kwh/i.test(f.unit||'')||/고전압/.test(f.fluid_name||''))){ f._system_raw=s; f.system='고전압 배터리'; return; } if(FMAP[s]){ f._system_raw=s; f.system=FMAP[s]; } });
         }
       }catch(e){ console.warn('[S9] 레거시 분류 정규화 실패', e); }
     }
