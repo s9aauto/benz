@@ -17,7 +17,7 @@
   var V='20261228a';   // 버전표를 읽지 못했을 때 쓰는 값 (평소에는 버전표의 v)
   var VS={ 'a_class':'20261228a', 'b_class':'20261228a', 'c_class':'20261228a', 'e_class':'20261228a', 's_class':'20261228a', 'cl_class':'20261228a', 'cla':'20261228a', 'cls':'20261228a', 'cle':'20261228a', 'gla':'20261228a', 'glb':'20261228a', 'glc':'20261228a', 'gle':'20261228a', 'gls':'20261228a', 'glk':'20261228a', 'g_class':'20261228a', 'sl':'20261228a', 'slk':'20261228a', 'amg_gt':'20261228a', 'sls':'20261228a', 'eqa':'20261228a', 'eqb':'20261228a', 'eqc':'20261228a', 'eqe':'20261228a', 'eqs':'20261228a' };
   // 버전표의 ref(커밋 SHA 40자)가 있으면 차종 번들(css/js)과 선택 화면은 @main 이 아니라 그 커밋에서 받음 (jsDelivr 가 영구 캐시 → 퍼지 불필요)
-  var REF='';   // 버전표를 읽지 못했을 때 쓰는 커밋 (평소에는 버전표의 ref). 비어 있으면 @main
+  var REF='9677acc67c2d869a47cda03efa2de38b0c1d1283';   // 버전표를 읽지 못했을 때 쓰는 커밋 (평소에는 버전표의 ref). 비어 있으면 @main
   // 버전표는 Supabase(page-versions, 캐시 없음)에서 먼저 읽고, 안 되면 jsDelivr 의 versions.json, 그것도 안 되면 위 내장값
   var VER_API='https://sdzcpjogqvhqkrbvzoxx.supabase.co/functions/v1/page-versions?key=benz';
   function base(){ return (REF && !window.S9_MB_CDN) ? ('https://cdn.jsdelivr.net/gh/s9aauto/benz@'+REF+'/pages/') : CDN; }
